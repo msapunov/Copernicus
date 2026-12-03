@@ -1834,7 +1834,7 @@ class Task:
             return ProjectLog(project).responsible_attached(self.task)
         return ProjectLog(project).responsible_assigned(self.task)
 
-    def user_publickey(self):
+    def upload_publickey(self):
         """Log that a public SSH key was uploaded for the task user.
 
         Returns:
