@@ -1347,6 +1347,37 @@ class Tasks(db.Model):
         db.session.commit()
         return self
 
+    def get_action(self):
+        """Extract the action verb from the task's action string.
+
+        Returns:
+            One of: ``activate``, ``create``, ``assign``, ``update``,
+            ``remove``, ``change``, ``ssh``, ``transformation``,
+            ``extension``, ``activation``, ``renewal``.
+
+        Raises:
+            ValueError: If the action is not recognized.
+        """
+        act = self.action.split("|")[0]
+        choices = ["activate", "create", "assign", "update", "remove", "change",
+                   "transformation", "extension", "activation", "renewal",
+                   "add",]
+        if act not in choices:
+            raise ValueError(f"The action '{act}' is not supported")
+        return act
+
+    def get_entity(self):
+        """Extract the target entity from the task's action string.
+
+        Returns:
+            Entity string (e.g. ``"user"``, ``"resp"``, ``"proj"``, ``"ssh"``).
+        """
+        ent = self.action.split("|")[1]
+        choices = ["user", "resp", "proj", "ssh"]
+        if ent not in choices:
+            raise ValueError(f"Element '{ent}' is not supported")
+        return ent
+
     def decompose(self) -> tuple:
         """Split the action field into its constituent parts.
 
