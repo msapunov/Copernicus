@@ -416,6 +416,7 @@
         }).done(function(reply){
             accounting("accounting", reply, 100);
         });
+        /*
         $("#disk_space").DataTable({
             ajax: window.admin.dt_data("#disk_space", window.admin.url.space),
             dom: 'tiB',
@@ -434,6 +435,8 @@
                 {data: "filesystem"}
             ]
         });
+        */
+        /*
         $("#sinfo").DataTable({
             ajax: window.admin.dt_data("#sinfo", window.admin.url.sinfo),
             dom: 't',
@@ -458,6 +461,8 @@
                 data: "status"
             }]
         });
+        */
+        /*
         $("#overview").DataTable({
             ajax: window.admin.dt_data("#overview", window.admin.url.partition),
             dom: 'tiB',
@@ -475,6 +480,7 @@
                 {data: "total"}
             ]
         });
+        */
         $("#pending_projects").DataTable({
             ajax: {
                 type: "POST",
