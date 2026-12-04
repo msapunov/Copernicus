@@ -962,8 +962,10 @@ def process_task(tid, result):
         task.responsible_assign()
     elif act == "remove" and ent == "user":
         task.user_delete()
-    elif act == "ssh" and ent == "user":
-        task.user_publickey()
+    elif act == "create" and ent == "ssh":
+        task.upload_publickey()
+    elif act == "remove" and ent == "ssh":
+        task.remove_publickey()
     return record
 
 
