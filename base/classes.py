@@ -1807,7 +1807,7 @@ class Task:
             return ProjectLog(project).responsible_attached(self.task)
         return ProjectLog(project).responsible_assigned(self.task)
 
-    def remove_publickey(self):
+    def delete_publickey(self):
         """Log that a public SSH key was removed for the task user.
 
         Returns:
