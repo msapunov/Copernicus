@@ -1361,7 +1361,7 @@ class Tasks(db.Model):
         act = self.action.split("|")[0]
         choices = ["activate", "create", "assign", "update", "remove", "change",
                    "transformation", "extension", "activation", "renewal",
-                   "add",]
+                   "add", "upload", "delete"]
         if act not in choices:
             raise ValueError(f"The action '{act}' is not supported")
         return act
