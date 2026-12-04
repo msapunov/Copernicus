@@ -1807,6 +1807,19 @@ class Task:
             return ProjectLog(project).responsible_attached(self.task)
         return ProjectLog(project).responsible_assigned(self.task)
 
+    def remove_publickey(self):
+        """Log that a public SSH key was removed for the task user.
+
+        Returns:
+            The event string from the user log.
+        """
+        user = self.task.user
+        key = self.get_description()
+        key_db = SSHKey.find(key, user=user)
+        if key_db:
+            raise ValueError(f"SSH key {key} is found in the database!")
+        return UserLog(user).key_removed(key)
+
     def upload_publickey(self):
         """Log that a public SSH key was uploaded for the task user.
 
