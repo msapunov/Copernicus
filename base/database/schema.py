@@ -1400,31 +1400,18 @@ class Tasks(db.Model):
         Returns:
             String describing the task in plain English.
         """
-        act, entity, login, project, task = self.decompose()
-        verbs = [
-            "create",
-            "add",
-            "assign",
-            "delete",
-            "remove",
-            "activate",
-            "transform",
-            "extend",
-            "renew",
-        ]
-        if act in verbs:
-            if entity == "user":
-                act += " a user "
-            elif entity == "resp":
-                act += " a responsible "
-            else:
-                act += " a project "
-        elif act in ["ssh"]:
-            act = "upload SSH key "
-        elif act in ["update"]:
-            act += " user's info "
+        act = self.get_action()
+        entity = self.get_entity()
+        if entity == "user":
+            act += " a user "
+        elif entity == "resp":
+            act += " a responsible "
+        elif entity == "ssh":
+            act += " an SSH key "
         else:
-            return act
+            act += " a project "
+        if act == "update":
+            act = "update user's info "
         act = act[0].upper() + act[1:].lower()
         if self.author:
             act += f"by {self.author.full_name()}"
