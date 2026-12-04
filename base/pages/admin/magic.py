@@ -936,24 +936,10 @@ def process_task(tid, result):
     record = Tasks().query.filter_by(id=tid).first()
     if record.done:
         raise ValueError(f"Task {tid} has been processed already")
-    act = record.action.split("|")[0]
-    ent = record.action.split("|")[1]
-    req = [
-        "activate",
-        "create",
-        "assign",
-        "update",
-        "remove",
-        "change",
-        "ssh",
-        "transform",
-        "extend",
-        "renew",
-    ]
-    if act not in req:
-        raise ValueError(f"The action '{act}' is not supported")
     task = Task(record)
     task.done(result)
+    act = record.get_action()
+    ent = record.get_entity()
     if act == "create" and ent == "user" or act == "create" and ent == "resp":
         task.user_create()
     elif act == "create" and ent == "proj":
