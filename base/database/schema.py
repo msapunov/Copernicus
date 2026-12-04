@@ -1470,9 +1470,9 @@ class Tasks(db.Model):
             return task
         elif act in ["update"]:
             act += f" user info for {login} with following data: {task}"
-        elif act in ["ssh"]:
-            short = f"{task[:20]} ... {task[-20:]}"
-            act = f"upload SSH public key: {short}"
+        elif act in ["upload", "delete"]:
+            short = f"{task[:10]} ... {task[-10:]}"
+            act += f" SSH public key: {short}"
         else:
             return act
         act = act[0].upper() + act[1:]
