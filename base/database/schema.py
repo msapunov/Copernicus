@@ -1352,8 +1352,8 @@ class Tasks(db.Model):
 
         Returns:
             One of: ``activate``, ``create``, ``assign``, ``update``,
-            ``remove``, ``change``, ``ssh``, ``transformation``,
-            ``extension``, ``activation``, ``renewal``.
+            ``remove``, ``change``, ``upload``, ``transformation``,
+            ``extension``, ``activation``, ``renewal``, ``delete``.
 
         Raises:
             ValueError: If the action is not recognized.
