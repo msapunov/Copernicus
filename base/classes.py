@@ -1593,33 +1593,6 @@ class Task:
         self.process()
         return self.done()
 
-    def get_action(self):
-        """Extract the action verb from the task's action string.
-
-        Returns:
-            One of: ``activate``, ``create``, ``assign``, ``update``,
-            ``remove``, ``change``, ``ssh``, ``transformation``,
-            ``extension``, ``activation``, ``renewal``.
-
-        Raises:
-            ValueError: If the action is not recognized.
-        """
-        act = self.task.action.split("|")[0]
-        choices = ["activate", "create", "assign", "update", "remove", "change",
-                   "ssh", "transformation", "extension", "activation",
-                   "renewal"]
-        if act not in choices:
-            raise ValueError(f"The action '{act}' is not supported")
-        return act
-
-    def get_entity(self):
-        """Extract the target entity from the task's action string.
-
-        Returns:
-            Entity string (e.g. ``"user"``, ``"resp"``, ``"proj"``).
-        """
-        return self.task.action.split("|")[1]
-
     def get_description(self):
         """Extract the description from the last segment of the action string.
 
