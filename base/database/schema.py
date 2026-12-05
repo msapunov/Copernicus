@@ -880,7 +880,7 @@ class SSHKey(db.Model):
             blob = PublicBlob.from_string(public_key.strip())
             return PKey.from_type_string(blob.key_type, blob.key_blob)
         except (SSHException, ValueError, TypeError) as exc:
-            raise ValueError("Invalid or unsupported SSH public key") from exc
+            raise ValueError("Invalid or unsupported SSH public key")
 
     @classmethod
     def add(cls, user: "User", name: str, public_key: str, ) -> "SSHKey":
