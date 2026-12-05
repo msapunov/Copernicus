@@ -380,6 +380,35 @@
             accounting(`${server}_graph`, window.admin[server], 50);
         }
     }
+    window.admin.dt_error = function (tid, xhr, error, thrown){
+        const message = xhr.responseJSON?.message ||
+                    xhr.responseText ||
+                    "An error occurred while loading data.";
+        // Get the DataTable instance from the AJAX settings
+        const settings = this;
+        const table = $(tid).DataTable();
+        const columnsCount = table.columns().count();
+        // Clear existing data
+        table.clear().draw();
+        // Display error inside tbody
+        $(table.table().body()).html(`
+            <tr class="dt-error-row">
+                <td colspan="${columnsCount}"
+                    class="text-danger text-center">
+                    ${$('<div>').text(message).html()}
+                </td>
+            </tr>
+        `);
+    }
+    window.admin.dt_data = function (tid, url){
+        return {
+            type: "POST",
+            url: url,
+            error: function(xhr, error, thrown) {
+                window.admin.dt_error(tid, xhr, error, thrown);
+            }
+        };
+    }
     $(document).on("ready", function(){
         $.ajax({
             type: "POST",
@@ -387,8 +416,9 @@
         }).done(function(reply){
             accounting("accounting", reply, 100);
         });
+        /*
         $("#disk_space").DataTable({
-            ajax: {type: "POST", url: window.admin.url.space},
+            ajax: window.admin.dt_data("#disk_space", window.admin.url.space),
             dom: 'tiB',
             buttons: {
                 className: 'copyButton',
@@ -405,8 +435,10 @@
                 {data: "filesystem"}
             ]
         });
+        */
+        /*
         $("#sinfo").DataTable({
-            ajax: {"type": "POST", "url": window.admin.url.sinfo},
+            ajax: window.admin.dt_data("#sinfo", window.admin.url.sinfo),
             dom: 't',
             buttons: {
                 className: 'copyButton',
@@ -429,8 +461,10 @@
                 data: "status"
             }]
         });
+        */
+        /*
         $("#overview").DataTable({
-            ajax: {type: "POST", url: window.admin.url.partition},
+            ajax: window.admin.dt_data("#overview", window.admin.url.partition),
             dom: 'tiB',
             buttons: {
                 className: 'copyButton',
@@ -446,6 +480,7 @@
                 {data: "total"}
             ]
         });
+        */
         $("#pending_projects").DataTable({
             ajax: {
                 type: "POST",

@@ -1352,8 +1352,8 @@ class Tasks(db.Model):
 
         Returns:
             One of: ``activate``, ``create``, ``assign``, ``update``,
-            ``remove``, ``change``, ``ssh``, ``transformation``,
-            ``extension``, ``activation``, ``renewal``.
+            ``remove``, ``change``, ``upload``, ``transformation``,
+            ``extension``, ``activation``, ``renewal``, ``delete``.
 
         Raises:
             ValueError: If the action is not recognized.
@@ -1361,7 +1361,7 @@ class Tasks(db.Model):
         act = self.action.split("|")[0]
         choices = ["activate", "create", "assign", "update", "remove", "change",
                    "transformation", "extension", "activation", "renewal",
-                   "add",]
+                   "add", "upload", "delete"]
         if act not in choices:
             raise ValueError(f"The action '{act}' is not supported")
         return act
@@ -1470,9 +1470,9 @@ class Tasks(db.Model):
             return task
         elif act in ["update"]:
             act += f" user info for {login} with following data: {task}"
-        elif act in ["ssh"]:
-            short = f"{task[:20]} ... {task[-20:]}"
-            act = f"upload SSH public key: {short}"
+        elif act in ["upload", "delete"]:
+            short = f"{task[:10]} ... {task[-10:]}"
+            act += f" SSH public key: {short}"
         else:
             return act
         act = act[0].upper() + act[1:]
