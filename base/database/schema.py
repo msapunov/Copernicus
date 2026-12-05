@@ -1352,16 +1352,16 @@ class Tasks(db.Model):
 
         Returns:
             One of: ``activate``, ``create``, ``assign``, ``update``,
-            ``remove``, ``change``, ``upload``, ``transformation``,
-            ``extension``, ``activation``, ``renewal``, ``delete``.
+            ``remove``, ``change``, ``upload``, ``transform``, ``extend``,
+            ``suspend``, ``renew``, ``delete``.
 
         Raises:
             ValueError: If the action is not recognized.
         """
         act = self.action.split("|")[0]
         choices = ["activate", "create", "assign", "update", "remove", "change",
-                   "transformation", "extension", "activation", "renewal",
-                   "add", "upload", "delete"]
+                   "transform", "extend", "suspend", "renew", "add", "upload",
+                   "delete"]
         if act not in choices:
             raise ValueError(f"The action '{act}' is not supported")
         return act
