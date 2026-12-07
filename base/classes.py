@@ -1955,7 +1955,7 @@ class TaskQueue:
                 "SSH public key contains pipe ('|') characters which are "
                 "not allowed"
             )
-        self.task.action = f"create|ssh|{self.u_name}||{key}"
+        self.task.action = f"upload|ssh|{self.u_name}||{key}"
         self.task.processed = True
         return self.commit()
 
