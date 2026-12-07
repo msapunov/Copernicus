@@ -290,12 +290,12 @@ def ssh_key(form):
     else:
         user = get_user_record(login)
     ssh_check(pub)
-    SSHKey.add(user, name, pub)
+    key = SSHKey.add(user, name, pub).public_key
     if user != current_user and upload_ssh_allowed(current_user, user):
-        TaskQueue().user(user).key_upload(pub).task.accept()
+        TaskQueue().user(user).key_upload(key).task.accept()
     else:
-        TaskQueue().user(current_user).key_upload(pub).task.accept()
-    UserLog(current_user).key_upload(pub)
+        TaskQueue().user(current_user).key_upload(key).task.accept()
+    UserLog(current_user).key_upload(key)
     return "You will be notified when your public key is installed"
 
 
