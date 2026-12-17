@@ -47,7 +47,7 @@
 
 {% if "admin" in g.permissions %}
 
-    <div class="uk-panel uk-grid-width-small-1-1 uk-width-medium-1-3 uk-panel-space uk-margin-bottom" id="tasks_info">
+    <div class="uk-panel uk-grid-width-small-1-1 uk-width-medium-1-4 uk-panel-space uk-margin-bottom" id="tasks_info">
         <p class="uk-h2 uk-text-nowrap">Pending tasks:
         {% if data.tasks and data.tasks|length > 0 %}
             <a id="task_queue_length">{{data.tasks|length}}</a>
