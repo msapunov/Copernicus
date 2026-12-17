@@ -70,6 +70,7 @@ from base.pages.admin.magic import (
     user_reset_pass,
     user_send_welcome,
     user_set_pass,
+    create_lock,
 )
 from base.pages.project.magic import process_extension
 from base.pages.user.magic import get_user_record, user_by_id
