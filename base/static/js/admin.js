@@ -577,7 +577,11 @@
             }
         });
 
+        window.admin.stop = function(e){submit.call(this, e);}
+
         $(document).on("click", ".window_hide", trigger_modal);
+
+        $(document).on("click", ".stop", window.admin.stop);
 
         $(document).on("click", ".pending_create", trigger_modal);
         $(document).on("click", ".pending_create_submit", window.admin.submit);
