@@ -92,6 +92,30 @@ def web_test():
     return render_template("test.html", data="test")
 
 
+@bp.route("/admin/stop/php", methods=["POST"])
+@login_required
+@grant_access("admin")
+def admin_stop_php():
+    lock = app.config.get("PHP", "/tmp/php")
+    return jsonify(message=create_lock("PHP", lock))
+
+
+@bp.route("/admin/stop/copernicus", methods=["POST"])
+@login_required
+@grant_access("admin")
+def admin_stop_copernicus():
+    lock = app.config.get("COPERNICUS", "/tmp/copernicus")
+    return jsonify(message=create_lock("Copernicus", lock))
+
+
+@bp.route("/admin/stop/nginx", methods=["POST"])
+@login_required
+@grant_access("admin")
+def admin_stop_nginx():
+    lock = app.config.get("NGINX", "/tmp/nginx")
+    return jsonify(message=create_lock("NGINX", lock))
+
+
 @bp.route("/admin/info/projects", methods=["POST"])
 @login_required
 @grant_access("admin", "tech")
