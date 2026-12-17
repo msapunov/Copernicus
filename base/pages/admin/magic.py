@@ -7,6 +7,7 @@ from datetime import timedelta
 from hashlib import md5
 from logging import error
 from operator import attrgetter
+from pathlib import Path
 
 from flask import g, render_template, url_for
 from flask_login import current_user
