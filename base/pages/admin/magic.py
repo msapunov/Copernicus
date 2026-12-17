@@ -47,6 +47,15 @@ __author__ = "Matvey Sapunov"
 __copyright__ = "Aix Marseille University"
 
 
+def create_lock(name, lock):
+    try:
+        path = Path(lock)
+        path.write_text("")
+    except:
+        raise ValueError(f"Failed to restart {name} service")
+    return f"Service {name} will be restarted shortly"
+
+
 def process_user_form(form):
     """Process a CreateForm submission and return a User or TmpUser instance.
 
