@@ -11,7 +11,7 @@ from flask_login import current_user, logout_user
 
 from base import db
 from base.database.schema import Tasks, User
-from base.email import Mail
+from base.email_utils import Mail
 from base.functions import full_name
 from base.functions import normalize_word
 

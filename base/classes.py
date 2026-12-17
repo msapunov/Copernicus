@@ -27,7 +27,7 @@ from base.database.schema import (
     User,
     SSHKey,
 )
-from base.email import Mail, ResponsibleMailingList, UserMailingList
+from base.email_utils import Mail, ResponsibleMailingList, UserMailingList
 from base.functions import calculate_ttl, create_visa, full_name
 
 __author__ = "Matvey Sapunov"

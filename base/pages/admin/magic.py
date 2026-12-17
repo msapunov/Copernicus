@@ -22,7 +22,7 @@ from base.database.schema import (
     Tasks,
     User,
 )
-from base.email import Mail, ResponsibleMailingList, UserMailingList
+from base.email_utils import Mail, ResponsibleMailingList, UserMailingList
 from base.functions import bytes2human, ssh_wrapper
 from base.pages import check_str
 from base.pages.admin.form import (
