@@ -47,7 +47,7 @@
 
 {% if "admin" in g.permissions %}
 
-    <div class="uk-panel uk-grid-width-small-1-1 uk-width-medium-1-4 uk-panel-space uk-margin-bottom" id="tasks_info">
+    <div class="uk-panel uk-grid-width-small-1-1 uk-width-medium-1-3 uk-panel-space uk-margin-bottom" id="tasks_info">
         <p class="uk-h2 uk-text-nowrap">Pending tasks:
         {% if data.tasks and data.tasks|length > 0 %}
             <a id="task_queue_length">{{data.tasks|length}}</a>
@@ -57,26 +57,26 @@
         </p>
     </div>
 
-    <div class="uk-panel uk-grid-width-small-1-1 uk-width-medium-1-4 uk-panel-space uk-margin-bottom" id="stop_nginx">
+    <div class="uk-grid-width-small-1-1 uk-width-medium-2-3 uk-text-center uk-padding-remove uk-margin-bottom" style="border: 1px solid #ddd;">
+        <canvas id="accounting"></canvas>
+    </div>
+
+    <div class="uk-panel uk-grid-width-small-1-1 uk-width-medium-1-3 uk-panel-space uk-margin-bottom" id="stop_nginx">
         <button class="uk-button uk-button-small stop" data-url="{{ url_for('admin.admin_stop_nginx', _external=True) }}">
             <span class="uk-icon-exclamation-triangle uk-margin-small-right"></span>Stop Web services
         </button>
     </div>
 
-    <div class="uk-panel uk-grid-width-small-1-1 uk-width-medium-1-4 uk-panel-space uk-margin-bottom" id="stop_php">
+    <div class="uk-panel uk-grid-width-small-1-1 uk-width-medium-1-3 uk-panel-space uk-margin-bottom" id="stop_php">
         <button class="uk-button uk-button-small stop" data-url="{{ url_for('admin.admin_stop_php', _external=True) }}">
             <span class="uk-icon-exclamation-triangle uk-margin-small-right"></span>Stop PHP
         </button>
     </div>
 
-    <div class="uk-panel uk-grid-width-small-1-1 uk-width-medium-1-4 uk-panel-space uk-margin-bottom" id="stop_copernicus">
+    <div class="uk-panel uk-grid-width-small-1-1 uk-width-medium-1-3 uk-panel-space uk-margin-bottom" id="stop_copernicus">
         <button class="uk-button uk-button-small stop" data-url="{{ url_for('admin.admin_stop_copernicus', _external=True) }}">
             <span class="uk-icon-exclamation-triangle uk-margin-small-right"></span>Stop Copernicus
         </button>
-    </div>
-
-    <div class="uk-grid-width-small-1-1 uk-width-medium-2-3 uk-text-center uk-padding-remove uk-margin-bottom" style="border: 1px solid #ddd;">
-        <canvas id="accounting"></canvas>
     </div>
     <!--
     <div class="uk-width-small-1-1 uk-width-medium-1-2 uk-margin-top uk-padding-remove">
