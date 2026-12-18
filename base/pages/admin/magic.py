@@ -53,7 +53,7 @@ def create_lock(name, lock):
         path.write_text("")
     except:
         raise ValueError(f"Failed to restart {name} service")
-    return f"Service {name} will be restarted shortly"
+    return f"Service {name} will be stopped shortly"
 
 
 def process_user_form(form):
