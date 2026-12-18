@@ -113,7 +113,7 @@ def admin_stop_copernicus():
 @grant_access("admin")
 def admin_stop_nginx():
     lock = app.config.get("NGINX", "/tmp/nginx")
-    return jsonify(message=create_lock("NGINX", lock))
+    return jsonify(message=create_lock("Web(NGINX+PHP+Copernicus)", lock))
 
 
 @bp.route("/admin/info/projects", methods=["POST"])
